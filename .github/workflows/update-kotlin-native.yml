@@ -85,9 +85,9 @@ jobs:
 
           echo "Updating pkgs/by-name/ko/kotlin-native/package.nix..."
           sed -i -E "s/version = \"[^\"]+\";/version = \"${TARGET_VERSION}\";/" pkgs/by-name/ko/kotlin-native/package.nix
-          sed -i -E "s/\"macos-aarch64\" = \"sha256-[^\"]+\";/\"macos-aarch64\" = \"${HASH_MACOS_AARCH64}\";/" pkgs/by-name/ko/kotlin-native/package.nix
-          sed -i -E "s/\"macos-x86_64\" = \"sha256-[^\"]+\";/\"macos-x86_64\" = \"${HASH_MACOS_X86_64}\";/" pkgs/by-name/ko/kotlin-native/package.nix
-          sed -i -E "s/\"linux-x86_64\" = \"sha256-[^\"]+\";/\"linux-x86_64\" = \"${HASH_LINUX_X86_64}\";/" pkgs/by-name/ko/kotlin-native/package.nix
+          sed -i -E "s|\"macos-aarch64\" = \"sha256-[^\"]+\";|\"macos-aarch64\" = \"${HASH_MACOS_AARCH64}\";|" pkgs/by-name/ko/kotlin-native/package.nix
+          sed -i -E "s|\"macos-x86_64\" = \"sha256-[^\"]+\";|\"macos-x86_64\" = \"${HASH_MACOS_X86_64}\";|" pkgs/by-name/ko/kotlin-native/package.nix
+          sed -i -E "s|\"linux-x86_64\" = \"sha256-[^\"]+\";|\"linux-x86_64\" = \"${HASH_LINUX_X86_64}\";|" pkgs/by-name/ko/kotlin-native/package.nix
 
           # Verify changes were made
           if git diff --quiet pkgs/by-name/ko/kotlin-native/package.nix; then
